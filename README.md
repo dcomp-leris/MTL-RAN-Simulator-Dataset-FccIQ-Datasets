@@ -1,15 +1,26 @@
 # On the Effectiveness of Multi-Task Learning for 5G RAN Modeling: A Comparative Study with Single-Task Approaches
 # Overview
-This project investigates multi-task learning (MTL) architectures for real-time interference detection and Key Performance Indicator (KPI) prediction in 5G Radio Access Networks (RANs).
-The objective is to jointly solve two heterogeneous tasks:
+This project investigates Multi-Task Learning (MTL) architectures for modeling and optimization of 5G Radio Access Networks (RANs), with a focus on jointly capturing temporal KPI dynamics, inter-cell interference, and the impact of control actions. The study explores whether MTL provides advantages over conventional Single-Task Learning (STL) across heterogeneous 5G environments and datasets.
+
+The work considers two complementary tasks:
 
 Interference detection (binary classification)
+KPI prediction and RAN state estimation (continuous regression and forecasting)
 
-KPI prediction (continuous regression)
+while reducing negative transfer between tasks and maintaining low computational overhead for practical real-time deployment in wireless networks.
 
-while mitigating negative transfer between tasks and minimizing computational overhead, which is critical for real-time deployment in wireless networks.
+The project is evaluated on two complementary datasets with different temporal and structural properties:
 
-We conduct a systematic comparison between Single-Task Learning (STL) and several state-of-the-art MTL architectures, analyzing trade-offs among prediction accuracy, regression error, model complexity, and inference latency.
+FCIQ Live Testbed Dataset containing multi-scenario KPI time series and Layer-1 I/Q samples for tasks such as multi-step KPI forecasting and interference detection.
+Simulator Dataset modeling single-step RAN state transitions and supporting inverse control and optimization analysis.
+
+We conduct a systematic comparison between STL and several advanced MTL architectures, including:
+
+Hard parameter sharing
+Attention-based MTL models
+Expert-based architectures such as Multi-gate Mixture-of-Experts (MMoE)
+
+The evaluation analyzes trade-offs among prediction accuracy, regression error, model complexity, and inference efficiency. Experimental results across both real-world and simulated environments show that expert-based MTL approaches—particularly MMoE—consistently achieve the best balance between performance, scalability, explainability, and computational efficiency, outperforming STL baselines and generalizing effectively across heterogeneous RAN scenarios.
 
 # Implemented Architectures
 The following models are implemented and evaluated:
