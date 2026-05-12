@@ -93,7 +93,14 @@ Comparison of models by accuracy, loss, training time, inference time, and size
 | `dataset/`              | CSV files             |
 | `README.md`             | Project documentation and instructions.                                            |
 # Results
-<img width="595" height="363" alt="Screenshot from 2026-01-19 10-04-01" src="https://github.com/user-attachments/assets/c65cf065-0bb1-40c3-991b-6b1769267fca" />
+<img width="496" height="187" alt="Screenshot from 2026-05-12 15-38-56" src="https://github.com/user-attachments/assets/5a5b210e-9887-47c6-a416-ea8d9f91ff23" />
+<img width="507" height="198" alt="Screenshot from 2026-05-12 15-38-57" src="https://github.com/user-attachments/assets/a3491d46-c6a4-4783-98a8-b26e7a0112ab" />
+<img width="524" height="89" alt="Screenshot from 2026-05-12 15-39-05" src="https://github.com/user-attachments/assets/ac15686f-e31b-4e0c-8a7c-9be6eb351492" />
+<img width="508" height="122" alt="Screenshot from 2026-05-12 15-39-00" src="https://github.com/user-attachments/assets/ff846795-934a-4e37-b9df-53210aa9db16" />
+
+
+
+
 
 # Contact
 For questions or collaboration:
