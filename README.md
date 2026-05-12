@@ -23,33 +23,28 @@ Expert-based architectures such as Multi-gate Mixture-of-Experts (MMoE)
 The evaluation analyzes trade-offs among prediction accuracy, regression error, model complexity, and inference efficiency. Experimental results across both real-world and simulated environments show that expert-based MTL approaches—particularly MMoE—consistently achieve the best balance between performance, scalability, explainability, and computational efficiency, outperforming STL baselines and generalizing effectively across heterogeneous RAN scenarios.
 
 # Implemented Architectures
-The following models are implemented and evaluated:
+To comprehensively evaluate the effectiveness of Multi-Task Learning (MTL) for 5G RAN modeling, we implement and compare several deep learning architectures across two complementary datasets with different temporal and structural characteristics.
 
--  STL (Single-Task Learning)
-Separate GCN models for each task
+For the FCIQ Live Testbed Dataset, which contains temporal KPI measurements and Layer-1 I/Q samples under multiple interference scenarios, the following LSTM-based architectures are implemented:
 
--  Hard Parameter Sharing
-Shared GCN backbone with task-specific output heads
+- STL (Single-Task Learning): Independent LSTM models for each task, including RSRP, RSRQ, SINR prediction, and interference classification, without parameter sharing.
+- Hard Parameter Sharing: A shared LSTM encoder followed by task-specific regression and classification heads.
+- Cross-Stitch Networks: Task-specific LSTM encoders connected through learnable Cross-Stitch Units that adaptively combine task representations.
+- PLE (Progressive Layered Extraction): Multi-level shared and task-specific experts with progressive gating mechanisms to reduce negative transfer.
+- MMoE (Multi-gate Mixture-of-Experts): Shared expert subnetworks with task-specific gating networks that dynamically combine expert outputs for each task.
+- Attention-based MTL: Shared LSTM representations enhanced with task-specific Attention mechanisms for adaptive temporal feature aggregation.
 
--  MMoE (Multi-gate Mixture-of-Experts)
-Shared expert layers with task-specific gating networks
+The outputs of these models include:
 
--  Cross-Stitch Networks
-Learnable feature-sharing layers between tasks
+- regression_out → [RSRP, RSRQ, SINR]
+- cls_out → interference label
 
--  PLE (Progressive Layered Extraction)
-Multi-level shared and task-specific experts with gating
+For the Simulator Dataset, which models graph-based RAN state transitions and inter-cell interference interactions, graph neural network architectures are employed:
 
--  Attention-based MTL
-GCN backbone with task-specific attention mechanisms
+- Graph-based STL: Independent GCN models trained separately for each prediction task.
+- Graph-based MMoE: Multiple shared GCN experts combined through task-specific gating networks to jointly model inverse control and RAN parameter prediction tasks.
 
-Model Outputs:
-
-regression_out → [RSRP, RSRQ, SINR]
-
-cls_out → interference label
-
-All architectures are fully compatible with the same preprocessing pipeline and training loop.
+All implemented architectures are evaluated under a unified preprocessing, training, and evaluation framework to ensure fair comparison in terms of predictive accuracy, regression performance, model complexity, and inference efficiency.
 # Training & Evaluation
 
 -  Training loop implementation
