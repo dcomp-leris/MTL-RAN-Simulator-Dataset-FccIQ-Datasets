@@ -67,8 +67,8 @@ We also defined the network architecture and training hyperparameters for the mo
 <img width="777" height="340" alt="Screenshot from 2026-03-28 14-04-25" src="https://github.com/user-attachments/assets/4ee124ae-b6df-4d23-b2a5-a46a92c74948" />
 
 And also for the models based on the Simulator Dataset are presented in the following:
-<img width="529" height="409" alt="Screenshot from 2026-05-12 15-15-06" src="https://github.com/user-attachments/assets/282e3305-7fae-4de2-a7d6-4196247d2bac" />
-<img width="526" height="367" alt="Screenshot from 2026-05-12 15-15-09" src="https://github.com/user-attachments/assets/d6e025f1-2088-40b8-9895-3c54ba77fd56" />
+<img width="512" height="348" alt="Screenshot from 2026-05-12 15-27-44" src="https://github.com/user-attachments/assets/7186c8e6-4dd5-4b93-8a25-82ace15985c0" />
+<img width="494" height="329" alt="Screenshot from 2026-05-12 15-27-38" src="https://github.com/user-attachments/assets/e4670618-96c0-47be-be72-3538e61a53b2" />
 
 
 # Outputs
