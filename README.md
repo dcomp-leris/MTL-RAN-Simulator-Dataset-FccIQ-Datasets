@@ -98,8 +98,8 @@ Comparison of models by accuracy, loss, training time, inference time, and size
 <img width="524" height="89" alt="Screenshot from 2026-05-12 15-39-05" src="https://github.com/user-attachments/assets/ac15686f-e31b-4e0c-8a7c-9be6eb351492" />
 <img width="508" height="122" alt="Screenshot from 2026-05-12 15-39-00" src="https://github.com/user-attachments/assets/ff846795-934a-4e37-b9df-53210aa9db16" />
 
-
-
+# Note
+The simulator dataset is confidential; therefore, only the model definitions are included in this repository.
 
 
 # Contact
