@@ -93,10 +93,9 @@ Comparison of models by accuracy, loss, training time, inference time, and size
 | `dataset/`              | CSV files             |
 | `README.md`             | Project documentation and instructions.                                            |
 # Results
-<img width="496" height="187" alt="Screenshot from 2026-05-12 15-38-56" src="https://github.com/user-attachments/assets/5a5b210e-9887-47c6-a416-ea8d9f91ff23" />
-<img width="507" height="198" alt="Screenshot from 2026-05-12 15-38-57" src="https://github.com/user-attachments/assets/a3491d46-c6a4-4783-98a8-b26e7a0112ab" />
-<img width="524" height="89" alt="Screenshot from 2026-05-12 15-39-05" src="https://github.com/user-attachments/assets/ac15686f-e31b-4e0c-8a7c-9be6eb351492" />
-<img width="508" height="122" alt="Screenshot from 2026-05-12 15-39-00" src="https://github.com/user-attachments/assets/ff846795-934a-4e37-b9df-53210aa9db16" />
+<img width="502" height="389" alt="Screenshot from 2026-06-10 09-04-13" src="https://github.com/user-attachments/assets/03810f16-b68d-4f4f-b672-f2e37dea9409" />
+<img width="504" height="220" alt="Screenshot from 2026-06-10 09-04-25" src="https://github.com/user-attachments/assets/30643fcb-d571-43e6-b185-951552c80841" />
+<img width="496" height="129" alt="Screenshot from 2026-06-10 09-04-26" src="https://github.com/user-attachments/assets/fbe4abb1-6911-4bea-8728-a7a01675f559" />
 
 # Note
 The simulator dataset is confidential; therefore, only the model definitions are included in this repository.
