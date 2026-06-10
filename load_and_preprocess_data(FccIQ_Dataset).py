@@ -101,53 +101,54 @@ def calculate_model_metrics_thop(model, input_size, seq_len, device):
         metrics['flops_readable'] = "N/A"
     return metrics
 
+
 def calculate_inference_time(model, test_loader, device, num_runs=100):
+    
     model.eval()
     inference_times = []
-    sample_count = 0
+
+    sample_batch = None
+    with torch.no_grad():
+        for batch in test_loader:
+            if isinstance(batch, (tuple, list)):
+                sample_batch = batch[0].to(device)
+            else:
+                sample_batch = batch.to(device)
+            break
+
+    if sample_batch is None:
+        return None
+
+    batch_size = sample_batch.size(0)
+
+    # warm-up
+    with torch.no_grad():
+        for _ in range(5):
+            _ = model(sample_batch)
 
     with torch.no_grad():
-        for batch_idx, batch in enumerate(test_loader):
-            if sample_count >= num_runs:
-                break
-
-            if isinstance(batch, (tuple, list)):
-                data = batch[0]
-            else:
-                data = batch
-
-            data = data.to(device)
-            batch_size = data.size(0)
-
+        for _ in range(num_runs):
             start = time.perf_counter()
-            _ = model(data)
+            _ = model(sample_batch)
             elapsed = time.perf_counter() - start
-
-            per_sample_time = elapsed / batch_size
-            inference_times.extend([per_sample_time] * batch_size)
-            sample_count += batch_size
-
-    if len(inference_times) == 0:
-        return None
+            inference_times.append(elapsed / batch_size)
 
     return np.mean(inference_times)
 
+
 def create_windows(df, n_steps):
-    """Create sliding windows with properly aligned labels"""
+   
     X_windows, y_reg_windows, y_cls_windows = [], [], []
 
     if len(df) < n_steps + 1:
         return np.array([]), np.array([]), np.array([])
 
     for i in range(len(df) - n_steps):
-        # Input window: [i : i+n_steps]
         X_win = df[FEATURES].iloc[i:i+n_steps].values
 
-        # Regression target: predict at time step i+n_steps
         y_reg = df[REG_TARGETS].iloc[i+n_steps].values
 
-        # Classification target: predict at time step i+n_steps-1
-        y_cls = df[CLS_TARGET].iloc[i+n_steps-1]
+        y_cls = df[CLS_TARGET].iloc[i+n_steps]
 
         X_windows.append(X_win)
         y_reg_windows.append(y_reg)
@@ -159,9 +160,9 @@ def create_windows(df, n_steps):
 
     return X, y_reg, y_cls
 
+
 def plot_confusion_matrix(y_true, y_pred, dataset_name, basepath):
     """Plot and save confusion matrix"""
-    # Flatten arrays if needed
     y_true = np.asarray(y_true).flatten()
     y_pred = np.asarray(y_pred).flatten()
 
@@ -220,7 +221,6 @@ def plot_confusion_matrix(y_true, y_pred, dataset_name, basepath):
 # Load and Preprocess Data
 # -----------------------------
 print("\n" + "="*80)
-print("LOADING AND PREPROCESSING DATA (PER-CSV SCALING)")
 print("="*80)
 
 csv_files = glob.glob("FccIQ_Dataset/Lvl_*.csv")
@@ -229,7 +229,6 @@ if len(csv_files) == 0:
 
 print(f"Found {len(csv_files)} dataset files")
 
-# Lists to collect all processed datasets
 train_datasets = []
 val_datasets = []
 test_datasets = []
@@ -238,7 +237,6 @@ total_train_windows = 0
 total_val_windows = 0
 total_test_windows = 0
 
-# Process each CSV independently
 for file in csv_files:
     df = pd.read_csv(file)
     dataset_name = os.path.basename(file).replace(".csv", "")
@@ -247,12 +245,10 @@ for file in csv_files:
     print(f"{'='*60}")
     print(f"Original shape: {df.shape}")
 
-    # Clean data
     df.replace('-', np.nan, inplace=True)
     df.dropna(subset=FEATURES + REG_TARGETS + [CLS_TARGET], inplace=True)
     print(f"After cleaning: {df.shape}")
 
-    # Split this dataset (80-10-10)
     n = len(df)
     train_end = int(0.8 * n)
     val_end = int(0.9 * n)
@@ -263,14 +259,10 @@ for file in csv_files:
 
     print(f"Split sizes - Train: {len(df_train)}, Val: {len(df_val)}, Test: {len(df_test)}")
 
-    # Skip if no training data
     if len(df_train) == 0:
-        print(f" Skipping {dataset_name} - no training data")
+        print(f"  Skipping {dataset_name} - no training data")
         continue
 
-    # -----------------------------
-    # STEP 1: Fit scalers on THIS CSV's training data only
-    # -----------------------------
     scaler_X = MinMaxScaler()
     scaler_y = MinMaxScaler()
 
@@ -279,15 +271,11 @@ for file in csv_files:
 
     print(f"✓ Fitted scalers on {len(df_train)} training samples from {dataset_name}")
 
-    # Show feature ranges before/after scaling (for debugging)
     print(f"\nFeature ranges in {dataset_name}:")
-    for feat in FEATURES[:3]:  # Show first 3 features as example
+    for feat in FEATURES[:3]:
         orig_min, orig_max = df_train[feat].min(), df_train[feat].max()
         print(f"  {feat}: [{orig_min:.2f}, {orig_max:.2f}]")
 
-    # -----------------------------
-    # STEP 2: Transform all splits using the same scaler
-    # -----------------------------
     df_train.loc[:, FEATURES] = scaler_X.transform(df_train[FEATURES])
     df_train.loc[:, REG_TARGETS] = scaler_y.transform(df_train[REG_TARGETS])
 
@@ -299,9 +287,6 @@ for file in csv_files:
         df_test.loc[:, FEATURES] = scaler_X.transform(df_test[FEATURES])
         df_test.loc[:, REG_TARGETS] = scaler_y.transform(df_test[REG_TARGETS])
 
-    # -----------------------------
-    # STEP 3: Create windows
-    # -----------------------------
     X_train, y_reg_train, y_cls_train = create_windows(df_train, N_STEPS)
     X_val, y_reg_val, y_cls_val = create_windows(df_val, N_STEPS)
     X_test, y_reg_test, y_cls_test = create_windows(df_test, N_STEPS)
@@ -311,9 +296,6 @@ for file in csv_files:
     print(f"  Val:   {X_val.shape[0]} windows")
     print(f"  Test:  {X_test.shape[0]} windows")
 
-    # -----------------------------
-    # STEP 4: Create TensorDatasets
-    # -----------------------------
     if X_train.size > 0:
         train_ds = TensorDataset(
             torch.tensor(X_train, dtype=torch.float32),
@@ -341,9 +323,6 @@ for file in csv_files:
         test_datasets.append(test_ds)
         total_test_windows += len(test_ds)
 
-# -----------------------------
-# STEP 5: Concatenate all datasets
-# -----------------------------
 print("\n" + "="*80)
 print("FINAL DATASET STATISTICS")
 print("="*80)
@@ -363,28 +342,25 @@ print(f"Total train windows: {total_train_windows}")
 print(f"Total val windows:   {total_val_windows}")
 print(f"Total test windows:  {total_test_windows}")
 
-# -----------------------------
-# STEP 6: Create DataLoaders
-# -----------------------------
 train_loader = DataLoader(
     train_dataset_combined,
     batch_size=BATCH_SIZE,
     shuffle=True,
-    pin_memory=True
+    pin_memory=PIN_MEMORY
 )
 
 val_loader = DataLoader(
     val_dataset_combined,
     batch_size=BATCH_SIZE,
     shuffle=False,
-    pin_memory=True
+    pin_memory=PIN_MEMORY
 )
 
 test_loader = DataLoader(
     test_dataset_combined,
-    batch_size=BATCH_SIZE*10,
+    batch_size=BATCH_SIZE * 10,
     shuffle=False,
-    pin_memory=True
+    pin_memory=PIN_MEMORY
 )
 
 print(f"\n✓ DataLoaders created successfully")
