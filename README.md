@@ -61,6 +61,7 @@ All implemented architectures are evaluated under a unified preprocessing, train
 We also defined the network architecture and training hyperparameters for the models based on the FCIQ Live Testbed Dataset, which are presented in the following:
 <img width="860" height="756" alt="Screenshot from 2026-06-10 09-32-28" src="https://github.com/user-attachments/assets/4dda3ad6-0407-4e80-bc9e-6cbb3ef39f75" />
 <img width="862" height="699" alt="Screenshot from 2026-06-10 09-40-22" src="https://github.com/user-attachments/assets/bb1dd1f5-4bcd-45d8-ad2c-b2aee16c98b4" />
+<img width="792" height="688" alt="Screenshot from 2026-06-10 10-00-28" src="https://github.com/user-attachments/assets/81a15c58-b159-4090-afee-09d26d732ff9" />
 
 <img width="780" height="333" alt="Screenshot from 2026-03-28 14-03-42" src="https://github.com/user-attachments/assets/4d57a0f4-3148-480f-8138-636195c15516" />
 <img width="777" height="340" alt="Screenshot from 2026-03-28 14-04-25" src="https://github.com/user-attachments/assets/4ee124ae-b6df-4d23-b2a5-a46a92c74948" />
