@@ -177,20 +177,6 @@ The script is **resumable**: finished seeds and models are skipped when it is re
 - **Threshold sensitivity**: MTL retrained with different labelling percentiles.
 - **Accuracy–efficiency trade-off**: MTL/STL error ratios next to parameter, training-time and inference-time ratios.
 
----
-
-## Citation
-
-If you use this code, please cite our paper:
-
-```bibtex
-@article{kaviani2026mtl5g,
-  title   = {On the Effectiveness of Multi-Task Learning for 5G RAN Modeling: A Comparative Study with Single-Task Approaches},
-  author  = {Kaviani, Mina and others},
-  journal = {},
-  year    = {2026}
-}
-```
 
 ## Contact
 
