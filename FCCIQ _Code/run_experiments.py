@@ -1,34 +1,4 @@
-# ============================================================
-# FCIQ dataset — MTL vs STL (LSTM-based)  — REVISED for reviewers
-# ------------------------------------------------------------
-# Changes w.r.t. the original script (see the "REVIEW" tags):
-#   [R1] Regression metrics in ORIGINAL units (dB / dBm) after inverse
-#        transform: MAE, RMSE, NMAE, NRMSE, R², and MAPE/SMAPE only where
-#        mathematically valid (target one-signed and away from zero).
-#        Each test file has its own MinMaxScaler, so inverse transform is
-#        done per file (the original concatenated test_loader cannot do this).
-#   [R1] Distributions of the target KPIs (hist+KDE and CDF) per split,
-#        plus a CDF of absolute errors in dB for every model.
-#   [R2] Classification: class distribution per split, precision, recall,
-#        F1, macro-F1, balanced accuracy, specificity, FNR/FPR, MCC,
-#        ROC-AUC, PR-AUC and confusion matrices.
-#   [R4] Multiple seeds -> mean ± std, 95% CI, paired t-test / Wilcoxon
-#        against a reference model.
-#   [fix] Inference time measured with torch.cuda.synchronize().
-#   [fix] Non-numeric strings are coerced to NaN before dropna.
-#   [fix] Plot label: the UW weight is 1/(1+σ²), not 1/σ².
-#   [v2] 'mmoe' = the ORIGINAL MMoE architecture of the paper (MMOEModel, unchanged).
-#   [v2] Training protocol, IDENTICAL for all models: grad clipping, ReduceLROnPlateau,
-#        checkpoint selection on validation macro-F1, decision threshold tuned on
-#        VALIDATION, optional BCE pos_weight (train class ratio).
-#
-# NOTE: reg_criterion is SmoothL1Loss (Huber, beta=1). For targets in [0,1]
-#       SmoothL1 = 0.5 * squared error, i.e. the "loss" columns are HALF of
-#       the MSE. The new 'mse_norm' column is the real MSE in normalized space.
-# ============================================================
-#
-# Usage (from the repository root):   python -u -m fciq.run_experiments
-# ============================================================
+
 
 import os, time, json, warnings
 import numpy as np
