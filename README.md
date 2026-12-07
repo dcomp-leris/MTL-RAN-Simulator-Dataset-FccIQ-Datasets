@@ -138,28 +138,7 @@ Each sample is a single-step RAN state transition (previous state → action →
 
 A node is labelled as SINR-degraded (class 1) if its average downlink SINR decreases by more than a threshold τ (85th percentile of the SINR decreases in the training set). Because the label is derived from input features, the script also includes a label-leakage analysis.
 
-### Run (requires access to the confidential data)
 
-```bash
-SIM_TRAIN=/path/to/train \
-SIM_VAL=/path/to/val \
-SIM_TEST=/path/to/test \
-SIM_BASEPATH=results_simulator \
-python -u simulator_gcn_mmoe.py
-```
-
-The script is **resumable**: finished seeds and models are skipped on restart. Main options: `SIM_SEEDS` (default `0,1,2,3,4`), `SIM_EPOCHS` (default `90`, early stopping with patience 30), `SIM_MODES` (`full,drop_label_kpi`), `SIM_SENS` (extra threshold percentiles, default `75,95`).
-
-> ⚠️ The script writes a cache of the loaded samples (`cache_samples.pkl`) to the output folder. This file contains the confidential data and must never be committed.
-
-### Analyses
-
-- GCN-based STL (five separate models) vs. MMoE-GCN (one multi-task model)
-- Label-leakage check: rule-based and simple non-graph baselines, and retraining without the label-defining KPI
-- Threshold sensitivity (75th–95th percentile)
-- Accuracy–efficiency trade-off: error ratios next to parameter, training-time and inference-time ratios
-
----
 
 ## Citation
 
